@@ -190,3 +190,16 @@ body::before {
   .screen { z-index: 1 }
 }
 .hand .pressed { display: none }
+.zoom { grid-template: 1fr / 1fr }
+.zoom .camera { cursor: zoom-out }
+.grid:not(.zoom) .camera { cursor: zoom-in }
+.zoom .camera img { object-fit: contain; background: black }
+.zoom .camera::before {
+  content: "⊞ Все камеры";
+  position: absolute;
+  z-index: 1;
+  right: .8em;
+  bottom: .6em;
+  padding: .2em .45em;
+  background: #051218d9;
+}
