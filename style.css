@@ -203,3 +203,62 @@ body::before {
   padding: .2em .45em;
   background: #051218d9;
 }
+
+.hand {
+  transform: translate(var(--x, 0%), var(--y, 0%));
+  transition: transform 110ms ease-out;
+}
+.hand.idle {
+  transform: translate(3%, 44%) rotate(6deg);
+  transition-duration: 2s;
+}
+.hand.down img:first-child { opacity: 0 }
+.hand.down .pressed {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.camera img { pointer-events: none }
+.camera::before { pointer-events: none }
+.camera:nth-child(1)::before, .camera:nth-child(3)::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  background: #d7fff7;
+  left: 62%;
+  top: 53%;
+  width: 1px;
+  height: 3%;
+  animation: blink 1.2s steps(2) infinite;
+}
+.camera:nth-child(3)::before {
+  left: 76%;
+  top: 21%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  box-shadow: .6em 1em .3em #ffcd72, -.8em 2em .3em #ffca65, 1em 2.5em .4em #ffe693;
+  background: #ffda84;
+  animation: twinkle 2.5s ease-in-out infinite alternate;
+}
+.zoom .camera::before { animation: none; width: auto; height: auto; top: auto; left: auto; border-radius: 0; box-shadow: none; background: #051218d9 }
+.desk::before {
+  content: "";
+  position: absolute;
+  inset: 0 78% 39% 0;
+  background-image: radial-gradient(circle, #fff9 1px, transparent 1.5px),
+                    radial-gradient(circle, #fffc .6px, transparent 1px);
+  background-size: 67px 80px, 41px 50px;
+  mask-image: linear-gradient(130deg, black, transparent 45%);
+  animation: snowfall 12s linear infinite;
+}
+@keyframes blink { 50% { opacity: 0 } }
+@keyframes twinkle { to { opacity: .14 } }
+@keyframes snowfall { to { background-position: 67px 320px, 41px 150px } }
+@media (max-aspect-ratio: 1) {
+  .desk::before { inset: 0 65% 75% 0 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hand, .hand.idle { transform: none; transition: none }
+  .camera:nth-child(n)::before, .desk::before { animation: none }
+}

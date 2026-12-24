@@ -52,3 +52,35 @@ document.addEventListener('keydown', event => {
   if (/^[1-4]$/.test(event.key)) select(Number(event.key));
   if (event.key === 'Escape' && grid.classList.contains('zoom')) select(0);
 });
+
+const hand = document.querySelector('.hand');
+let idleTimer;
+
+function wakeHand() {
+  hand.classList.remove('idle');
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => hand.classList.add('idle'), 15000);
+}
+
+function moveHand(event) {
+  wakeHand();
+  const x = event.clientX / innerWidth - .5;
+  const y = event.clientY / innerHeight - .5;
+  hand.style.setProperty('--x', x * 14 + '%');
+  hand.style.setProperty('--y', y * 18 + '%');
+}
+
+function releaseHand() {
+  hand.classList.remove('down');
+}
+
+window.addEventListener('pointermove', moveHand);
+window.addEventListener('pointerdown', event => {
+  moveHand(event);
+  hand.classList.add('down');
+});
+window.addEventListener('pointerup', releaseHand);
+window.addEventListener('pointercancel', releaseHand);
+window.addEventListener('blur', releaseHand);
+window.addEventListener('keydown', wakeHand);
+wakeHand();
