@@ -57,6 +57,11 @@ cameras.forEach((button, index) => {
   button.addEventListener('click', () => select(index + 1));
 });
 document.addEventListener('keydown', event => {
+  // Finishing a shift moves focus to restart while Enter may still be held.
+  if (event.repeat && event.key === 'Enter' && event.target instanceof HTMLButtonElement) {
+    event.preventDefault();
+    return;
+  }
   if (!report.hidden || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
   if (/^[1-4]$/.test(event.key)) select(Number(event.key));
   if (event.key === 'Escape' && grid.classList.contains('zoom')) select(0);
