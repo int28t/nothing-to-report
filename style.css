@@ -6,6 +6,8 @@ body {
   height: 100dvh;
   display: grid;
   grid-template: 100% / 100%;
+  position: fixed;
+  inset: 0;
   place-items: center;
   overflow: hidden;
   font: bold 16px "Courier New", monospace;
@@ -14,7 +16,7 @@ body {
   position: relative;
   width: max(100vw, 154dvh);
   aspect-ratio: 1672 / 941;
-  background: url('./docs/office.png') center / 100% 100%;
+  background: url('./assets/desk.webp') center / 100% 100%;
   flex: none;
   container-type: inline-size;
 }
@@ -72,14 +74,54 @@ button {
 }
 button:focus-visible { outline: 3px solid white; outline-offset: -4px }
 .camera {
-  display: flex;
-  align-items: flex-end;
-  padding: .8em;
-  gap: .6em;
-  background: #294147;
+  position: relative;
+  padding: 0;
+  background: #132227;
+  overflow: hidden;
   text-shadow: 0 1px 3px black;
 }
-.camera:hover { box-shadow: inset 0 0 0 2px #ffd67a }
+.camera img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.82) contrast(1.06);
+}
+.camera span {
+  position: absolute;
+  bottom: .6em;
+  left: .7em;
+  padding: .2em .45em;
+  background: #051218d9;
+  border-radius: 2px;
+}
+.camera:is(:hover, :focus-visible)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid #ffda84;
+}
+.hand {
+  position: absolute;
+  pointer-events: none;
+  top: 73%;
+  left: 75.5%;
+  width: 36%;
+  filter: drop-shadow(-.3cqw 1cqw .65cqw #110501ae);
+}
+.hand img { width: 100%; display: block }
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: repeating-linear-gradient(#0000 0 2px, #0002 2px 3px);
+  box-shadow: inset 0 0 1.1em #000a;
+}
+@media (max-aspect-ratio: 1) {
+  .hand { left: 52%; top: 90.5%; width: 75% }
+}
 b { color: #ffda84 }
 footer { color: #c1d5d5 }
 footer time, strong { color: white }
@@ -94,7 +136,7 @@ footer time, strong { color: white }
 #end:hover { background: #ffe6aa }
 #end:active { transform: translateY(1px) }
 @media (max-aspect-ratio: 13/10) {
-  .desk { width: 215vw }
+  .desk { width: min(215vw, 174dvh) }
 }
 @media (min-aspect-ratio: 16/9) {
   .desk { width: 177.7dvh }
@@ -121,7 +163,30 @@ footer time, strong { color: white }
   footer { padding: 6px; gap: .3em }
 }
 @media (max-aspect-ratio: 1) {
-  .desk { aspect-ratio: 852 / 1846; width: 100vw }
+  .desk {
+    aspect-ratio: 852 / 1846;
+    width: 100vw;
+    background-image: url('./assets/desk-mobile.webp');
+  }
   .screen { width: 90%; height: 29.6%; left: 5%; top: 29.5%; font-size: clamp(12px, 3cqw, 21px) }
   footer { top: 141% }
 }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -35px;
+  background: url('./assets/desk.webp') center / cover;
+  filter: blur(25px) brightness(.65);
+}
+@media (max-aspect-ratio: 1) {
+  .desk { width: min(100vw, 69dvh) }
+  body::before { background-image: url('./assets/desk-mobile.webp') }
+}
+@media (max-width: 700px), (max-height: 640px) {
+  .screen::after { border-radius: 12px }
+  footer { padding: .5em; gap: .45em }
+  .hand { z-index: 0 }
+  .screen { z-index: 1 }
+}
+.hand .pressed { display: none }
